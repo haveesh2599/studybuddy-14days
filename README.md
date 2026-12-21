@@ -1,24 +1,160 @@
 # StudyBuddy AI – 14 Days of AI Agents
 
+![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-blue)
+![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
+![Progress](https://img.shields.io/badge/Progress-1%2F14-green)
+![Day](https://img.shields.io/badge/Current%20Day-01-blue)
+
 ## About the Project
 
-StudyBuddy AI is an AI-powered learning assistant
-being developed as part of the 14 Days of AI Agents
-challenge by Indian Data Club and Codebasics.
+StudyBuddy AI is an intelligent learning assistant being
+developed as part of the 14 Days of AI Agents challenge
+organized by Indian Data Club and Codebasics.
 
-## Objective
+The project aims to simplify academic concepts, retrieve
+relevant information from educational resources and provide
+context-aware responses to students using AI agents.
 
-To understand AI agents, large language models,
-and generative AI concepts through practical
-experiments and build an intelligent study assistant.
+## Challenge Progress
 
-## Learning Progress
+**Overall Status:** In Progress
 
-| Day | Topic | Status |
-|-----|-------|--------|
-| 01 | Introduction to AI Agents and LLMs | Completed |
+**Days Completed:** 1/14
 
-## Organizers
+**Completion Percentage:** 7.14%
+
+`█░░░░░░░░░░░░░`
+
+## Daily Learning Tracker
+
+| Day | Topic | Documentation | Status |
+|-----|-------|---------------|--------|
+| Day 01 | Introduction to AI Agents and LLMs | [View Notes](daily/day01.md) | Completed |
+| Day 02 | To be updated | — | Pending |
+| Day 03 | To be updated | — | Pending |
+| Day 04 | To be updated | — | Pending |
+| Day 05 | To be updated | — | Pending |
+| Day 06 | To be updated | — | Pending |
+| Day 07 | To be updated | — | Pending |
+| Day 08 | To be updated | — | Pending |
+| Day 09 | To be updated | — | Pending |
+| Day 10 | To be updated | — | Pending |
+| Day 11 | To be updated | — | Pending |
+| Day 12 | To be updated | — | Pending |
+| Day 13 | To be updated | — | Pending |
+| Day 14 | To be updated | — | Pending |
+
+## Project Objectives
+
+- Understand the fundamentals of AI agents and LLMs.
+- Explore agent architectures and workflows.
+- Understand Retrieval-Augmented Generation (RAG).
+- Explore tool integration and intelligent decision-making.
+- Build a practical AI-powered learning assistant.
+- Document daily learnings and implementations.
+
+## Problem Statement
+
+Students often struggle to understand complex academic
+concepts and retrieve relevant information from multiple
+educational resources.
+
+Traditional learning methods can be time-consuming and
+may not provide personalized explanations based on
+individual learning requirements.
+
+## Proposed Solution
+
+StudyBuddy AI aims to address these challenges through
+an intelligent learning assistant that combines AI agents,
+large language models and educational knowledge sources
+to provide simplified and context-aware responses.
+
+## Planned Features
+
+- AI-powered academic assistance
+- Document-based question answering
+- Simplified concept explanations
+- Automated study notes generation
+- Quiz and practice question generation
+- Context-aware responses
+- Source-based information retrieval
+- Retrieval-Augmented Generation (RAG)
+
+## Proposed Workflow
+
+Student Query
+      ↓
+StudyBuddy AI Agent
+      ↓
+Knowledge Retrieval
+      ↓
+Large Language Model
+      ↓
+Context-Aware Response
+
+## Knowledge Base
+
+The following publicly available educational resources
+have been identified for the initial knowledge base:
+
+| Resource | Source |
+|----------|--------|
+| Artificial Intelligence for Beginners | [Microsoft](https://github.com/microsoft/AI-For-Beginners) |
+| Machine Learning for Beginners | [Microsoft](https://github.com/microsoft/ML-For-Beginners) |
+| Generative AI for Beginners | [Microsoft](https://github.com/microsoft/generative-ai-for-beginners) |
+
+## Development Roadmap
+
+- [x] Initialize GitHub repository
+- [x] Define project objectives
+- [x] Identify educational knowledge sources
+- [x] Complete Day 01 documentation
+- [ ] Explore AI agent architecture
+- [ ] Integrate Large Language Models
+- [ ] Implement knowledge retrieval
+- [ ] Develop agent workflows
+- [ ] Implement planned features
+- [ ] Test and evaluate the application
+- [ ] Complete final project documentation
+- [ ] Complete the 14 Days of AI Agents challenge
+
+## Repository Structure
+
+studybuddy-14days/
+├── README.md
+└── daily/
+    └── day01.md
+
+The repository structure will evolve throughout
+the challenge as new concepts and features are implemented.
+
+## Challenge Organizers
 
 - Indian Data Club
 - Codebasics
+
+## Developer
+
+**Haveesh B A**
+
+B.Tech – Artificial Intelligence and Machine Learning
+
+REVA University, Bengaluru
+
+- [GitHub](https://github.com/haveesh2599)
+- [LinkedIn](https://www.linkedin.com/in/haveeshba)
+
+## Project Status
+
+Currently under active development as part of the
+14 Days of AI Agents challenge.
+
+This repository will be updated daily with learning
+documentation, experiments and project implementations.
+
+---
+
+**Learn. Build. Experiment. Improve.**
+
+14 Days of AI Agents | StudyBuddy AI
