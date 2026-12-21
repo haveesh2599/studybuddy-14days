@@ -7,13 +7,9 @@
 
 ## About the Project
 
-StudyBuddy AI is an intelligent learning assistant being
-developed as part of the 14 Days of AI Agents challenge
-organized by Indian Data Club and Codebasics.
+StudyBuddy AI is an intelligent learning assistant being developed as part of the 14 Days of AI Agents challenge organized by Indian Data Club and Codebasics.
 
-The project aims to simplify academic concepts, retrieve
-relevant information from educational resources and provide
-context-aware responses to students using AI agents.
+The project aims to simplify academic concepts, retrieve relevant information from educational resources and provide context-aware responses to students using AI agents.
 
 ## Challenge Progress
 
@@ -29,20 +25,20 @@ context-aware responses to students using AI agents.
 
 | Day | Topic | Documentation | Status |
 |-----|-------|---------------|--------|
-| Day 01 | Introduction to AI Agents and LLMs | [View Notes](daily/day01.md) | Completed |
-| Day 02 | To be updated | — | Pending |
-| Day 03 | To be updated | — | Pending |
-| Day 04 | To be updated | — | Pending |
-| Day 05 | To be updated | — | Pending |
-| Day 06 | To be updated | — | Pending |
-| Day 07 | To be updated | — | Pending |
-| Day 08 | To be updated | — | Pending |
-| Day 09 | To be updated | — | Pending |
-| Day 10 | To be updated | — | Pending |
-| Day 11 | To be updated | — | Pending |
-| Day 12 | To be updated | — | Pending |
-| Day 13 | To be updated | — | Pending |
-| Day 14 | To be updated | — | Pending |
+| Day 01 | Introduction to AI Agents, Generative AI and LLMs | [View Notes](daily/day01.md) | Completed |
+| Day 02 | LLM Integration with Groq and Ollama | — | Pending |
+| Day 03 | Introduction to LangChain | — | Pending |
+| Day 04 | Prompt Engineering | — | Pending |
+| Day 05 | Building AI Chatbots | — | Pending |
+| Day 06 | Conversational AI and Memory | — | Pending |
+| Day 07 | Building AI Applications with Streamlit | — | Pending |
+| Day 08 | PDF Processing and Document Loading | — | Pending |
+| Day 09 | Text Embeddings and Chunking | — | Pending |
+| Day 10 | Vector Databases and Similarity Search | — | Pending |
+| Day 11 | Retrieval-Augmented Generation (RAG) | — | Pending |
+| Day 12 | AI Workflow Automation with n8n | — | Pending |
+| Day 13 | Building Autonomous AI Agents | — | Pending |
+| Day 14 | NVIDIA NIM and Final AI Agent Implementation | — | Pending |
 
 ## Project Objectives
 
@@ -55,20 +51,13 @@ context-aware responses to students using AI agents.
 
 ## Problem Statement
 
-Students often struggle to understand complex academic
-concepts and retrieve relevant information from multiple
-educational resources.
+Students often struggle to understand complex academic concepts and retrieve relevant information from multiple educational resources.
 
-Traditional learning methods can be time-consuming and
-may not provide personalized explanations based on
-individual learning requirements.
+Traditional learning methods can be time-consuming and may not provide personalized explanations based on individual learning requirements.
 
 ## Proposed Solution
 
-StudyBuddy AI aims to address these challenges through
-an intelligent learning assistant that combines AI agents,
-large language models and educational knowledge sources
-to provide simplified and context-aware responses.
+StudyBuddy AI aims to address these challenges through an intelligent learning assistant that combines AI agents, large language models and educational knowledge sources to provide simplified and context-aware responses.
 
 ## Planned Features
 
@@ -83,20 +72,25 @@ to provide simplified and context-aware responses.
 
 ## Proposed Workflow
 
-Student Query
-      ↓
-StudyBuddy AI Agent
-      ↓
-Knowledge Retrieval
-      ↓
-Large Language Model
-      ↓
-Context-Aware Response
+```text
+        Student Query
+              │
+              ▼
+      StudyBuddy AI Agent
+              │
+              ▼
+      Knowledge Retrieval
+              │
+              ▼
+     Large Language Model
+              │
+              ▼
+     Context-Aware Response
+```
 
 ## Knowledge Base
 
-The following publicly available educational resources
-have been identified for the initial knowledge base:
+The following publicly available educational resources have been identified for the initial knowledge base:
 
 | Resource | Source |
 |----------|--------|
@@ -121,13 +115,19 @@ have been identified for the initial knowledge base:
 
 ## Repository Structure
 
+```text
 studybuddy-14days/
+│
 ├── README.md
+│
+├── assests/
+│   └── Day01-Diagram.png
+│
 └── daily/
     └── day01.md
+```
 
-The repository structure will evolve throughout
-the challenge as new concepts and features are implemented.
+The repository structure will evolve throughout the challenge as new concepts and features are implemented.
 
 ## Challenge Organizers
 
@@ -147,11 +147,9 @@ REVA University, Bengaluru
 
 ## Project Status
 
-Currently under active development as part of the
-14 Days of AI Agents challenge.
+Currently under active development as part of the 14 Days of AI Agents challenge.
 
-This repository will be updated daily with learning
-documentation, experiments and project implementations.
+This repository will be updated daily with learning documentation, experiments and project implementations.
 
 ---
 
