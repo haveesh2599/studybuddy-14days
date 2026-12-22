@@ -2,8 +2,8 @@
 
 ![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
-![Progress](https://img.shields.io/badge/Progress-1%2F14-green)
-![Day](https://img.shields.io/badge/Current%20Day-01-blue)
+![Progress](https://img.shields.io/badge/Progress-2%2F14-green)
+![Day](https://img.shields.io/badge/Current%20Day-02-blue)
 
 ## About the Project
 
@@ -15,19 +15,19 @@ The project aims to simplify academic concepts, retrieve relevant information fr
 
 **Overall Status:** In Progress
 
-**Days Completed:** 1/14
+**Days of project work completed:** 2/14
 
-**Completion Percentage:** 7.14%
+**Completion Percentage:** 14.29%
 
-`█░░░░░░░░░░░░░`
+`██░░░░░░░░░░░░`
 
 ## Daily Learning Tracker
 
 | Day | Topic | Documentation | Status |
 |-----|-------|---------------|--------|
 | Day 01 | Introduction to AI Agents, Generative AI and LLMs | [View Notes](daily/day01.md) | Completed |
-| Day 02 | LLM Integration with Groq and Ollama | — | Pending |
-| Day 03 | Introduction to LangChain | — | Pending |
+| Day 02 | Set up and make the first LLM call | [View Notes](daily/day02.md) | Completed |
+| Day 03 | Open and closed models, Groq, Ollama and LangChain | — | Pending |
 | Day 04 | Prompt Engineering | — | Pending |
 | Day 05 | Building AI Chatbots | — | Pending |
 | Day 06 | Conversational AI and Memory | — | Pending |
@@ -39,6 +39,20 @@ The project aims to simplify academic concepts, retrieve relevant information fr
 | Day 12 | AI Workflow Automation with n8n | — | Pending |
 | Day 13 | Building Autonomous AI Agents | — | Pending |
 | Day 14 | NVIDIA NIM and Final AI Agent Implementation | — | Pending |
+
+## Run the Day 2 experiment
+
+On Windows, double-click `Run-Day02.cmd` in the project folder. It creates a Python
+virtual environment if needed and installs the dependencies on first use. Use
+Python 3.10 or newer.
+
+Get a [Groq API key](https://console.groq.com/keys) and enter it at the hidden
+terminal prompt. To reuse the key locally, copy `.env.example` to `.env` and add
+your key there. Keep the key out of Git and screenshots.
+
+The script asks the same question five times using `openai/gpt-oss-20b`. Compare
+the first three replies for tone and the last two for the effect of temperature.
+A successful run saves the latest answers in the local file `day02-replies.txt`.
 
 ## Project Objectives
 
@@ -105,7 +119,7 @@ The following publicly available educational resources have been identified for 
 - [x] Identify educational knowledge sources
 - [x] Complete Day 01 documentation
 - [ ] Explore AI agent architecture
-- [ ] Integrate Large Language Models
+- [x] Integrate Large Language Models
 - [ ] Implement knowledge retrieval
 - [ ] Develop agent workflows
 - [ ] Implement planned features
@@ -119,12 +133,21 @@ The following publicly available educational resources have been identified for 
 studybuddy-14days/
 │
 ├── README.md
+├── .env.example
+├── .gitignore
+├── requirements.txt
+├── Run-Day02.cmd
+├── day02.py
+├── studybuddy/
+│   ├── __init__.py
+│   └── llm.py
 │
 ├── assests/
 │   └── Day01-Diagram.png
 │
 └── daily/
-    └── day01.md
+    ├── day01.md
+    └── day02.md
 ```
 
 The repository structure will evolve throughout the challenge as new concepts and features are implemented.
