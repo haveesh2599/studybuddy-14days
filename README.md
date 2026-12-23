@@ -2,8 +2,8 @@
 
 ![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
-![Progress](https://img.shields.io/badge/Progress-2%2F14-green)
-![Day](https://img.shields.io/badge/Current%20Day-02-blue)
+![Progress](https://img.shields.io/badge/Progress-3%2F14-green)
+![Day](https://img.shields.io/badge/Current%20Day-03-blue)
 
 ## About the Project
 
@@ -15,11 +15,11 @@ The project aims to simplify academic concepts, retrieve relevant information fr
 
 **Overall Status:** In Progress
 
-**Days of project work completed:** 2/14
+**Days of project work completed:** 3/14
 
-**Completion Percentage:** 14.29%
+**Completion Percentage:** 21.43%
 
-`██░░░░░░░░░░░░`
+`███░░░░░░░░░░░`
 
 ## Daily Learning Tracker
 
@@ -27,7 +27,7 @@ The project aims to simplify academic concepts, retrieve relevant information fr
 |-----|-------|---------------|--------|
 | Day 01 | Introduction to AI Agents, Generative AI and LLMs | [View Notes](daily/day01.md) | Completed |
 | Day 02 | Set up and make the first LLM call | [View Notes](daily/day02.md) | Completed |
-| Day 03 | Open and closed models, Groq, Ollama and LangChain | — | Pending |
+| Day 03 | Open and closed models, Groq, Ollama and LangChain | [View Notes](daily/day03.md) | Completed |
 | Day 04 | Prompt Engineering | — | Pending |
 | Day 05 | Building AI Chatbots | — | Pending |
 | Day 06 | Conversational AI and Memory | — | Pending |
@@ -53,6 +53,26 @@ your key there. Keep the key out of Git and screenshots.
 The script asks the same question five times using `openai/gpt-oss-20b`. Compare
 the first three replies for tone and the last two for the effect of temperature.
 A successful run saves the latest answers in the local file `day02-replies.txt`.
+
+## Compare models on Day 3
+
+GPT-OSS 20B on Groq averaged 1.64 seconds across three questions. It gave
+the clearest cricket analogy for retrieval-augmented generation. See the
+[comparison table](assests/Day03-Comparison.png) for the measured timings and
+AI-assisted quality scores from this run.
+
+1. Start [Ollama](https://ollama.com/download) and run `ollama pull llama3.2`.
+2. Keep your Groq key in the local `.env` file. Set `LLM_PROVIDER=groq` or
+   `LLM_PROVIDER=ollama` to choose the default for `get_llm()`.
+3. On Windows, run `.\Run-Day03.cmd`. Other platforms can install
+   `requirements.txt` in a virtual environment and run `python day03.py`.
+4. Rate the answers from 1 to 5. The script updates the comparison table in
+   [Day 3 notes](daily/day03.md). Record which model you prefer and why.
+
+The experiment sends three fixed questions to each of two Groq models and local
+Llama. Answers and timings stay in the ignored file `day03-results.json`.
+Rerunning resumes saved work. Use `--review` to change scores without making new
+calls. Move the JSON file aside before starting a fresh benchmark.
 
 ## Project Objectives
 
@@ -137,17 +157,21 @@ studybuddy-14days/
 ├── .gitignore
 ├── requirements.txt
 ├── Run-Day02.cmd
+├── Run-Day03.cmd
 ├── day02.py
+├── day03.py
 ├── studybuddy/
 │   ├── __init__.py
 │   └── llm.py
 │
 ├── assests/
-│   └── Day01-Diagram.png
+│   ├── Day01-Diagram.png
+│   └── Day03-Comparison.png
 │
 └── daily/
     ├── day01.md
-    └── day02.md
+    ├── day02.md
+    └── day03.md
 ```
 
 The repository structure will evolve throughout the challenge as new concepts and features are implemented.

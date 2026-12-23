@@ -45,7 +45,7 @@ def main():
     for number, (role, prompt, temperature) in enumerate(RUNS, start=1):
         title = f"{number}. {role} | Temperature {temperature:g}"
         print(f"\n{title}", flush=True)
-        model = get_llm(temperature)
+        model = get_llm(temperature, provider="groq")
         reply = model.invoke([("system", prompt), ("human", QUESTION)])
         answer = reply.content.strip()
         if not answer:

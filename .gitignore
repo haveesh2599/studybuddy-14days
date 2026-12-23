@@ -5,3 +5,4 @@
 __pycache__/
 *.py[cod]
 day02-replies.txt
+day03-results.json*
