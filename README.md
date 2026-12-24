@@ -2,8 +2,8 @@
 
 ![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
-![Progress](https://img.shields.io/badge/Progress-3%2F14-green)
-![Day](https://img.shields.io/badge/Current%20Day-03-blue)
+![Progress](https://img.shields.io/badge/Progress-4%2F14-green)
+![Day](https://img.shields.io/badge/Current%20Day-04-blue)
 
 ## About the Project
 
@@ -15,11 +15,11 @@ The project aims to simplify academic concepts, retrieve relevant information fr
 
 **Overall Status:** In Progress
 
-**Days of project work completed:** 3/14
+**Days of project work completed:** 4/14
 
-**Completion Percentage:** 21.43%
+**Completion Percentage:** 28.57%
 
-`███░░░░░░░░░░░`
+`████░░░░░░░░░░`
 
 ## Daily Learning Tracker
 
@@ -28,7 +28,7 @@ The project aims to simplify academic concepts, retrieve relevant information fr
 | Day 01 | Introduction to AI Agents, Generative AI and LLMs | [View Notes](daily/day01.md) | Completed |
 | Day 02 | Set up and make the first LLM call | [View Notes](daily/day02.md) | Completed |
 | Day 03 | Open and closed models, Groq, Ollama and LangChain | [View Notes](daily/day03.md) | Completed |
-| Day 04 | Prompt Engineering | — | Pending |
+| Day 04 | Prompt templates and the first chain | [View Notes](daily/day04.md) | Completed |
 | Day 05 | Building AI Chatbots | — | Pending |
 | Day 06 | Conversational AI and Memory | — | Pending |
 | Day 07 | Building AI Applications with Streamlit | — | Pending |
@@ -73,6 +73,29 @@ The experiment sends three fixed questions to each of two Groq models and local
 Llama. Answers and timings stay in the ignored file `day03-results.json`.
 Rerunning resumes saved work. Use `--review` to change scores without making new
 calls. Move the JSON file aside before starting a fresh benchmark.
+
+## Turn a topic into revision points on Day 4
+
+StudyBuddy explains each topic at a chosen level, then turns that explanation
+into three short revision points. [See the workflow and cricket examples](assests/Day04-Workflow.png).
+
+After setting up your provider as described above, run these commands from the
+project folder on Windows. The first runs all three topics. The second uses
+your own topic. The third shows just the explanation.
+
+```powershell
+.\Run-Day04.cmd
+.\Run-Day04.cmd --topic "Decision trees" --level school
+.\Run-Day04.cmd --topic "Model evaluation" --level professional --explain
+```
+
+To repeat just one cricket example, run `.\Run-Day04.cmd --topic Regression`.
+The other preset names are `Classification` and `Clustering`.
+
+With the virtual environment active, `python day04.py` accepts the same options.
+The default level is `college`. A full batch normally uses six model calls.
+The revision step retries once if the model returns the wrong number of points. To check the
+workflow offline, run `python -m unittest discover -s tests -v`.
 
 ## Project Objectives
 
@@ -140,6 +163,7 @@ The following publicly available educational resources have been identified for 
 - [x] Complete Day 01 documentation
 - [ ] Explore AI agent architecture
 - [x] Integrate Large Language Models
+- [x] Build a two-step revision workflow with LangChain
 - [ ] Implement knowledge retrieval
 - [ ] Develop agent workflows
 - [ ] Implement planned features
@@ -158,20 +182,27 @@ studybuddy-14days/
 ├── requirements.txt
 ├── Run-Day02.cmd
 ├── Run-Day03.cmd
+├── Run-Day04.cmd
 ├── day02.py
 ├── day03.py
+├── day04.py
 ├── studybuddy/
 │   ├── __init__.py
+│   ├── chains.py
 │   └── llm.py
+├── tests/
+│   └── test_chains.py
 │
 ├── assests/
 │   ├── Day01-Diagram.png
-│   └── Day03-Comparison.png
+│   ├── Day03-Comparison.png
+│   └── Day04-Workflow.png
 │
 └── daily/
     ├── day01.md
     ├── day02.md
-    └── day03.md
+    ├── day03.md
+    └── day04.md
 ```
 
 The repository structure will evolve throughout the challenge as new concepts and features are implemented.
