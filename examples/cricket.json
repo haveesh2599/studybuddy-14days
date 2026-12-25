@@ -1,0 +1,42 @@
+{
+  "topic": "Machine learning in cricket",
+  "cards": [
+    {
+      "question": "What makes a century prediction a classification task?",
+      "answer": "The target is a label, such as whether a batter will reach 100 runs or not."
+    },
+    {
+      "question": "How could regression help predict a bowler's economy rate?",
+      "answer": "Use past matches to estimate a number, such as runs per over against the next opponent."
+    },
+    {
+      "question": "How can a model group batters without predefined roles?",
+      "answer": "Clustering can group similar batters using statistics such as strike rate and batting average."
+    },
+    {
+      "question": "Which features could help predict a wicket before the next delivery?",
+      "answer": "The batter's dismissal history, the bowler's past wicket rate and the current match situation."
+    },
+    {
+      "question": "What could a team use to estimate its final score during an innings?",
+      "answer": "A regression model could use the current score, balls remaining and wickets in hand."
+    }
+  ],
+  "questions": [
+    {
+      "question": "Predicting a win or loss from labelled matches is which task?",
+      "options": ["Regression", "Classification", "Clustering", "Dimensionality reduction"],
+      "correct_index": 1
+    },
+    {
+      "question": "Which target would a regression model predict?",
+      "options": ["Win or loss", "Batting style group", "Wicket or no wicket", "Runs per over"],
+      "correct_index": 3
+    },
+    {
+      "question": "Which method groups batters by similarity without labels?",
+      "options": ["K-means", "Decision tree classifier", "Linear regression", "Naive Bayes classifier"],
+      "correct_index": 0
+    }
+  ]
+}

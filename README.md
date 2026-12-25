@@ -2,8 +2,8 @@
 
 ![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
-![Progress](https://img.shields.io/badge/Progress-4%2F14-green)
-![Day](https://img.shields.io/badge/Current%20Day-04-blue)
+![Progress](https://img.shields.io/badge/Progress-5%2F14-green)
+![Day](https://img.shields.io/badge/Current%20Day-05-blue)
 
 ## About the Project
 
@@ -15,11 +15,11 @@ The project aims to simplify academic concepts, retrieve relevant information fr
 
 **Overall Status:** In Progress
 
-**Days of project work completed:** 4/14
+**Days of project work completed:** 5/14
 
-**Completion Percentage:** 28.57%
+**Completion Percentage:** 35.71%
 
-`████░░░░░░░░░░`
+`█████░░░░░░░░░`
 
 ## Daily Learning Tracker
 
@@ -29,7 +29,7 @@ The project aims to simplify academic concepts, retrieve relevant information fr
 | Day 02 | Set up and make the first LLM call | [View Notes](daily/day02.md) | Completed |
 | Day 03 | Open and closed models, Groq, Ollama and LangChain | [View Notes](daily/day03.md) | Completed |
 | Day 04 | Prompt templates and the first chain | [View Notes](daily/day04.md) | Completed |
-| Day 05 | Building AI Chatbots | — | Pending |
+| Day 05 | Structured output, flashcards and quizzes | [View Notes](daily/day05.md) | Completed |
 | Day 06 | Conversational AI and Memory | — | Pending |
 | Day 07 | Building AI Applications with Streamlit | — | Pending |
 | Day 08 | PDF Processing and Document Loading | — | Pending |
@@ -96,6 +96,24 @@ With the virtual environment active, `python day04.py` accepts the same options.
 The default level is `college`. A full batch normally uses six model calls.
 The revision step retries once if the model returns the wrong number of points. To check the
 workflow offline, run `python -m unittest discover -s tests -v`.
+
+## Study with flashcards and take a quiz on Day 5
+
+Review five flashcards about machine learning in cricket, then take a three-question
+quiz. Enter A, B, C or D for each question. StudyBuddy gives feedback after each
+answer and prints your score out of three. It saves no attempts.
+
+```powershell
+.\Run-Day05.cmd --cards
+.\Run-Day05.cmd
+```
+
+These commands use a [reviewed cricket example](examples/cricket.json) that
+works offline once the dependencies are installed. To generate fresh material
+with your configured model, add `--topic "Decision trees"` to either command.
+With the virtual environment active, `python day05.py` accepts the same options.
+See [Day 5 notes](daily/day05.md) for a question that passed validation but
+had two defensible answers.
 
 ## Project Objectives
 
@@ -164,6 +182,7 @@ The following publicly available educational resources have been identified for 
 - [ ] Explore AI agent architecture
 - [x] Integrate Large Language Models
 - [x] Build a two-step revision workflow with LangChain
+- [x] Generate flashcards and score a three-question quiz
 - [ ] Implement knowledge retrieval
 - [ ] Develop agent workflows
 - [ ] Implement planned features
@@ -183,15 +202,21 @@ studybuddy-14days/
 ├── Run-Day02.cmd
 ├── Run-Day03.cmd
 ├── Run-Day04.cmd
+├── Run-Day05.cmd
 ├── day02.py
 ├── day03.py
 ├── day04.py
+├── day05.py
+├── examples/
+│   └── cricket.json
 ├── studybuddy/
 │   ├── __init__.py
 │   ├── chains.py
-│   └── llm.py
+│   ├── llm.py
+│   └── schemas.py
 ├── tests/
-│   └── test_chains.py
+│   ├── test_chains.py
+│   └── test_day05.py
 │
 ├── assests/
 │   ├── Day01-Diagram.png
@@ -202,7 +227,8 @@ studybuddy-14days/
     ├── day01.md
     ├── day02.md
     ├── day03.md
-    └── day04.md
+    ├── day04.md
+    └── day05.md
 ```
 
 The repository structure will evolve throughout the challenge as new concepts and features are implemented.

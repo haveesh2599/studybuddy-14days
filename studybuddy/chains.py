@@ -1,13 +1,16 @@
-"""StudyBuddy's two-step explanation and revision workflow."""
+"""StudyBuddy explanation, revision, flashcard and quiz chains."""
 import json
 import re
 from functools import lru_cache
 
+from langchain_core.exceptions import OutputParserException
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableLambda
+from pydantic import ValidationError
 
 from .llm import get_llm
+from .schemas import FlashcardSet, Quiz
 
 LEVELS = ("school", "college", "professional")
 
@@ -89,3 +92,46 @@ revision_chain = (revision_prompt | model | StrOutputParser() | _three_points).w
     retry_if_exception_type=(RevisionFormatError,), stop_after_attempt=2, wait_exponential_jitter=False
 )
 study_chain = {"topic": lambda data: data["topic"], "explanation": explain_chain} | revision_chain
+
+
+cards_prompt = ChatPromptTemplate.from_messages([
+    ("system", "Create beginner flashcards for active recall. Use accurate, concrete examples. "
+     "Return JSON with topic and cards. Give exactly five cards, each with a short "
+     "question and a one-sentence answer. Cover five distinct ideas. Avoid unsupported "
+     "claims about the performance of real systems."),
+    ("human", "Make five flashcards about {topic}. Keep the topic title unchanged."),
+])
+
+quiz_prompt = ChatPromptTemplate.from_messages([
+    ("system", "Write an accurate beginner quiz. Return JSON with a questions array of "
+     "exactly three items. Each has question, options and correct_index. Give four "
+     "distinct short options per question without prefixes. Exactly one is correct. "
+     "Use a zero-based index (0, 1, 2 or 3). Check the answer against its index. "
+     "Vary the correct position. Use concrete examples. No trick questions. "
+     "Check each distractor independently. If two answers could work, narrow the "
+     "question. For example, many algorithms predict winners, so ask which learning "
+     "task predicts a win/loss label rather than which algorithm predicts a winner."),
+    ("human", "Test three different ideas about {topic}. Keep questions under 16 words "
+     "and choices under five words each."),
+])
+
+
+def _generate(topic, prompt, schema):
+    if not topic.strip():
+        raise ValueError("Enter a study topic.")
+    structured = _model().with_structured_output(schema, method="json_schema")
+    chain = (prompt | structured).with_retry(
+        retry_if_exception_type=(ValidationError, OutputParserException),
+        stop_after_attempt=2, wait_exponential_jitter=False,
+    )
+    return chain.invoke({"topic": topic.strip()})
+
+
+def make_flashcards(topic: str) -> FlashcardSet:
+    """Generate five validated cards about one topic."""
+    return _generate(topic, cards_prompt, FlashcardSet)
+
+
+def make_quiz(topic: str) -> Quiz:
+    """Generate three validated four-choice questions."""
+    return _generate(topic, quiz_prompt, Quiz)
