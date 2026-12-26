@@ -2,8 +2,8 @@
 
 ![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
-![Progress](https://img.shields.io/badge/Progress-5%2F14-green)
-![Day](https://img.shields.io/badge/Current%20Day-05-blue)
+![Progress](https://img.shields.io/badge/Progress-6%2F14-green)
+![Day](https://img.shields.io/badge/Current%20Day-06-blue)
 
 ## About the Project
 
@@ -15,11 +15,11 @@ The project aims to simplify academic concepts, retrieve relevant information fr
 
 **Overall Status:** In Progress
 
-**Days of project work completed:** 5/14
+**Days of project work completed:** 6/14
 
-**Completion Percentage:** 35.71%
+**Completion Percentage:** 42.86%
 
-`█████░░░░░░░░░`
+`██████░░░░░░░░`
 
 ## Daily Learning Tracker
 
@@ -30,7 +30,7 @@ The project aims to simplify academic concepts, retrieve relevant information fr
 | Day 03 | Open and closed models, Groq, Ollama and LangChain | [View Notes](daily/day03.md) | Completed |
 | Day 04 | Prompt templates and the first chain | [View Notes](daily/day04.md) | Completed |
 | Day 05 | Structured output, flashcards and quizzes | [View Notes](daily/day05.md) | Completed |
-| Day 06 | Conversational AI and Memory | — | Pending |
+| Day 06 | A chatbot that remembers | [View Notes](daily/day06.md) | Completed |
 | Day 07 | Building AI Applications with Streamlit | — | Pending |
 | Day 08 | PDF Processing and Document Loading | — | Pending |
 | Day 09 | Text Embeddings and Chunking | — | Pending |
@@ -115,6 +115,23 @@ With the virtual environment active, `python day05.py` accepts the same options.
 See [Day 5 notes](daily/day05.md) for a question that passed validation but
 had two defensible answers.
 
+## Test chat memory on Day 6
+
+How long can the tutor remember an exam date? Run the live demo using the model
+configured on Day 3. It compares two versions of the same cricket conversation.
+
+```powershell
+.\Run-Day06.cmd --demo
+```
+
+To chat yourself, run `.\Run-Day06.cmd` for the last four messages or
+`.\Run-Day06.cmd --full` for the entire session. Both keep the tutor's
+instructions. Type `/reset` to start over or `exit` to quit. With the virtual
+environment active, `python day06.py` accepts the same options.
+
+The app sends the selected messages to the configured model and keeps no chat
+log on disk. Use fictional details. See [the memory test results](daily/day06.md).
+
 ## Project Objectives
 
 - Understand the fundamentals of AI agents and LLMs.
@@ -183,6 +200,7 @@ The following publicly available educational resources have been identified for 
 - [x] Integrate Large Language Models
 - [x] Build a two-step revision workflow with LangChain
 - [x] Generate flashcards and score a three-question quiz
+- [x] Compare full chat history with the last four messages
 - [ ] Implement knowledge retrieval
 - [ ] Develop agent workflows
 - [ ] Implement planned features
@@ -203,20 +221,24 @@ studybuddy-14days/
 ├── Run-Day03.cmd
 ├── Run-Day04.cmd
 ├── Run-Day05.cmd
+├── Run-Day06.cmd
 ├── day02.py
 ├── day03.py
 ├── day04.py
 ├── day05.py
+├── day06.py
 ├── examples/
 │   └── cricket.json
 ├── studybuddy/
 │   ├── __init__.py
 │   ├── chains.py
+│   ├── chat.py
 │   ├── llm.py
 │   └── schemas.py
 ├── tests/
 │   ├── test_chains.py
-│   └── test_day05.py
+│   ├── test_day05.py
+│   └── test_day06.py
 │
 ├── assests/
 │   ├── Day01-Diagram.png
@@ -228,7 +250,8 @@ studybuddy-14days/
     ├── day02.md
     ├── day03.md
     ├── day04.md
-    └── day05.md
+    ├── day05.md
+    └── day06.md
 ```
 
 The repository structure will evolve throughout the challenge as new concepts and features are implemented.
