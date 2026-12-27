@@ -2,8 +2,8 @@
 
 ![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
-![Progress](https://img.shields.io/badge/Progress-6%2F14-green)
-![Day](https://img.shields.io/badge/Current%20Day-06-blue)
+![Progress](https://img.shields.io/badge/Progress-7%2F14-green)
+![Day](https://img.shields.io/badge/Current%20Day-07-blue)
 
 ## About the Project
 
@@ -11,15 +11,41 @@ StudyBuddy AI is an intelligent learning assistant being developed as part of th
 
 The project aims to simplify academic concepts, retrieve relevant information from educational resources and provide context-aware responses to students using AI agents.
 
+## StudyBuddy v0.1
+
+Ask a follow-up question in **Chat**, turn a topic into three revision points
+with **Explain**, or practise recall with five expandable **Flashcards**.
+
+![StudyBuddy showing five flashcards about machine learning in cricket](assests/Day07-StudyBuddy.png)
+
+### Run the web app
+
+1. Install Python 3.10 or newer. Copy `.env.example` to `.env` if you haven't
+   configured a provider yet. Use a Groq API key or choose `LLM_PROVIDER=ollama`
+   with a running local instance of `llama3.2`.
+2. On Windows, run `.\Run-Day07.cmd` from the project folder. Keep the terminal
+   open and use the local URL it prints. Press Ctrl+C to stop the server.
+3. On other systems, activate your virtual environment and run the following
+   commands from the project folder.
+
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+The local app sends prompts to your configured provider. Avoid private study
+material when using a cloud model. Refreshing the browser starts a new session.
+See the [Day 7 walkthrough](daily/day07.md) for the cricket example.
+
 ## Challenge Progress
 
 **Overall Status:** In Progress
 
-**Days of project work completed:** 6/14
+**Days of project work completed:** 7/14
 
-**Completion Percentage:** 42.86%
+**Completion Percentage:** 50%
 
-`██████░░░░░░░░`
+`███████░░░░░░░`
 
 ## Daily Learning Tracker
 
@@ -31,7 +57,7 @@ The project aims to simplify academic concepts, retrieve relevant information fr
 | Day 04 | Prompt templates and the first chain | [View Notes](daily/day04.md) | Completed |
 | Day 05 | Structured output, flashcards and quizzes | [View Notes](daily/day05.md) | Completed |
 | Day 06 | A chatbot that remembers | [View Notes](daily/day06.md) | Completed |
-| Day 07 | Building AI Applications with Streamlit | — | Pending |
+| Day 07 | StudyBuddy v0.1 web app with Streamlit | [View Notes](daily/day07.md) | Completed |
 | Day 08 | PDF Processing and Document Loading | — | Pending |
 | Day 09 | Text Embeddings and Chunking | — | Pending |
 | Day 10 | Vector Databases and Similarity Search | — | Pending |
@@ -201,6 +227,7 @@ The following publicly available educational resources have been identified for 
 - [x] Build a two-step revision workflow with LangChain
 - [x] Generate flashcards and score a three-question quiz
 - [x] Compare full chat history with the last four messages
+- [x] Connect chat, revision and flashcards in a Streamlit app
 - [ ] Implement knowledge retrieval
 - [ ] Develop agent workflows
 - [ ] Implement planned features
@@ -217,11 +244,15 @@ studybuddy-14days/
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
+├── .streamlit/
+│   └── config.toml
+├── app.py
 ├── Run-Day02.cmd
 ├── Run-Day03.cmd
 ├── Run-Day04.cmd
 ├── Run-Day05.cmd
 ├── Run-Day06.cmd
+├── Run-Day07.cmd
 ├── day02.py
 ├── day03.py
 ├── day04.py
@@ -234,16 +265,20 @@ studybuddy-14days/
 │   ├── chains.py
 │   ├── chat.py
 │   ├── llm.py
-│   └── schemas.py
+│   ├── schemas.py
+│   └── style.css
 ├── tests/
 │   ├── test_chains.py
 │   ├── test_day05.py
-│   └── test_day06.py
+│   ├── test_day06.py
+│   └── test_day07.py
 │
 ├── assests/
 │   ├── Day01-Diagram.png
 │   ├── Day03-Comparison.png
-│   └── Day04-Workflow.png
+│   ├── Day04-Workflow.png
+│   ├── Day07-StudyBuddy.png
+│   └── books.svg
 │
 └── daily/
     ├── day01.md
@@ -251,7 +286,8 @@ studybuddy-14days/
     ├── day03.md
     ├── day04.md
     ├── day05.md
-    └── day06.md
+    ├── day06.md
+    └── day07.md
 ```
 
 The repository structure will evolve throughout the challenge as new concepts and features are implemented.

@@ -1,0 +1,126 @@
+"""StudyBuddy v0.1 — a Streamlit interface to the Day 4–6 study tools."""
+from base64 import b64encode
+from html import escape
+from pathlib import Path
+
+import streamlit as st
+
+st.set_page_config(page_title="StudyBuddy", page_icon=":material/menu_book:",
+                   layout="wide", initial_sidebar_state="auto")
+ROOT = Path(__file__).parent
+state = st.session_state
+state.setdefault("mode", "Chat")
+state.setdefault("history", [])
+state.setdefault("messages", [])
+state.setdefault("results", {})
+
+
+def clear_chat():
+    state.history = []
+    state.messages = []
+    state.mode = "Chat"
+
+
+def generate(mode, topic, level):
+    from studybuddy.chains import make_flashcards, study_chain
+
+    if mode == "Explain":
+        return study_chain.invoke({"topic": topic, "level": level.lower()})
+    return make_flashcards(topic).cards
+
+
+def show_error():
+    st.error("StudyBuddy couldn’t get a reply. Try again or check your Groq key "
+             "or Ollama connection. Your previous work is still available.")
+
+
+st.html(ROOT / "studybuddy" / "style.css")
+with st.sidebar:
+    st.html('<div class="brand"><span>✦</span> StudyBuddy <small>v0.1</small></div>')
+    st.html('<p class="eyebrow">Study tools</p>')
+    topic = st.text_input("Topic", "Machine learning in cricket", max_chars=120).strip()
+    level = st.selectbox("Explanation level", ["School", "College", "Professional"], index=1)
+    explain = st.button("Explain", icon=":material/lightbulb:", type="primary",
+                        width="stretch", disabled=not topic)
+    cards = st.button("Flashcards", icon=":material/style:", width="stretch",
+                      disabled=not topic)
+    if not topic:
+        st.caption("Enter a topic to use the study tools.")
+    st.divider()
+    st.html('<p class="eyebrow">Conversation</p>')
+    if st.button("Chat", icon=":material/chat_bubble_outline:", width="stretch"):
+        state.mode = "Chat"
+    st.button("Clear chat", icon=":material/restart_alt:", on_click=clear_chat,
+              width="stretch", disabled=not state.messages)
+    st.caption("Chat uses your last four messages, including replies. Clearing it keeps your study notes.")
+
+action = "Explain" if explain else "Flashcards" if cards else None
+if action and topic:
+    state.mode = action
+
+mode = state.mode
+art = b64encode((ROOT / "assests" / "books.svg").read_bytes()).decode()
+title, subtitle = {
+    "Chat": ("What are we learning?", "Ask a question, then follow up in your own words."),
+    "Explain": ("Quick revision", "Three key points to help you understand the topic."),
+    "Flashcards": ("Test your recall", "Try each question before revealing the answer."),
+}[mode]
+st.html(f"""<div class="hero">
+    <div><div class="eyebrow">StudyBuddy &nbsp; / &nbsp; {mode}</div>
+    <h1>{title}</h1><div class="subtitle">{subtitle}</div></div>
+    <img alt="" src="data:image/svg+xml;base64,{art}"></div>""")
+
+if mode == "Chat":
+    if not state.messages:
+        st.subheader("Start a conversation")
+        st.caption("Choose an example or write your own question below.")
+        examples = ["How does a decision tree work?", "How can regression predict a cricket score?"]
+        prompt = None
+        for question, col in zip(examples, st.columns(2)):
+            if col.button(question, width="stretch"):
+                prompt = question
+    else:
+        prompt = None
+    for role, text in state.messages:
+        with st.chat_message(role):
+            if role == "assistant":
+                st.markdown(text.replace("![", r"\!["))
+            else:
+                st.html(f'<div class="message">{escape(text)}</div>')
+    typed = st.chat_input("Ask StudyBuddy a question…", max_chars=2000)
+    prompt = (typed or prompt or "").strip()
+    if prompt:
+        with st.chat_message("user"):
+            st.text(prompt)
+        try:
+            with st.spinner("Thinking…"):
+                from studybuddy.chat import chat
+                reply, history = chat(state.history, prompt)
+        except Exception:
+            show_error()
+        else:
+            state.history = history
+            state.messages.extend([("user", prompt), ("assistant", reply)])
+            st.rerun()
+else:
+    key = (mode, topic, level if mode == "Explain" else None)
+    if action and topic and key not in state.results:
+        try:
+            with st.spinner("Preparing revision notes…" if explain else "Writing five flashcards…"):
+                state.results[key] = generate(mode, topic, level)
+        except Exception:
+            show_error()
+    if key in state.results:
+        result = state.results[key]
+        detail = f"{level} level" if mode == "Explain" else "5 cards"
+        st.html(f'<div class="section-title">{escape(topic)} <small>{detail}</small></div>')
+        if mode == "Explain":
+            for n, point in enumerate(result.splitlines(), 1):
+                st.html(f'<div class="point"><b>0{n}</b><span>'
+                        f'{escape(point.removeprefix("- "))}</span></div>')
+        else:
+            for n, card in enumerate(result, 1):
+                with st.expander(f"{n:02}   {card.question}", expanded=n == 1):
+                    st.text(card.answer)
+    elif not action:
+        st.info(f"Choose {mode} in the sidebar to study the new topic.")

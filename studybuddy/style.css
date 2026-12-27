@@ -1,0 +1,44 @@
+.stMainBlockContainer {max-width: 1080px; padding: 3.8rem 4.5% 3rem}
+[data-testid="stSidebar"] {border-right: 1px solid #dce3d9}
+[data-testid="stSidebarUserContent"] {padding-top: 1.5rem}
+.brand, .section-title {display:flex; align-items:center; gap:10px; font-size:1.35rem;
+  font-weight:700; letter-spacing:-.045em; overflow-wrap:anywhere}
+.brand {margin-bottom:1.25rem}
+.brand span {background:#125749;color:#ffdc8b;border-radius:11px;width:37px;
+  text-align:center;font-size:1.5rem;line-height:37px}
+.brand small, .section-title small {margin-left:auto; font-size:.79rem; font-weight:600;
+  background:#e1ebdf; color:#35604e; padding:4px 10px; border-radius:18px;
+  letter-spacing:0; white-space:nowrap}
+.eyebrow {text-transform:uppercase; letter-spacing:.16em; font-size:.7rem !important;
+  font-weight:700; color:#52796b; margin:0}
+.hero {background:#115447; color:#fffbed; border-radius:22px; display:flex;
+  align-items:center; justify-content:space-between; padding:0 3% 0 5%;
+  overflow:hidden; min-height:182px; margin-bottom:1rem}
+.hero .eyebrow {color:#b3e3c8}
+.hero h1 {color:#fffbef; font: 600 clamp(1.85rem,3.4vw,3.1rem)/1.12 Georgia,serif;
+  margin:0; padding:.65rem 0; letter-spacing:-.045em}
+.subtitle {font-size:.97rem; color:#e2eee5}
+.hero img {width:32%; max-width:310px; margin:0}
+.section-title {margin:0 0 .25rem; font-size:1.45rem}
+.point, [data-testid="stExpander"] details {border-radius:14px; background:#fff;
+  border:1px solid #dce4dc; box-shadow:0 2px 4px #123a2910}
+.point {display:flex; align-items:center; gap:20px; padding:1.15rem 1.4rem; line-height:1.6}
+.point b {color:#126252; font-family:Georgia,serif; background:#e3f1e8; border-radius:12px;
+  padding:.6rem .85rem}
+.point span {overflow-wrap:anywhere}
+[data-testid="stExpander"] summary {padding:.9rem 1.1rem}
+[data-testid="stExpander"] summary p {font-weight:600}
+[data-testid="stExpander"] details[open] {border-color:#74a794;background:#f0f8ef}
+[data-testid="stExpander"] [data-testid="stText"], .message {font-family:inherit; line-height:1.65;
+  white-space:pre-wrap; overflow-wrap:anywhere}
+[data-testid="stChatMessage"] {background:#fff; border:1px solid #e3e7dc;
+  padding:1.15rem; border-radius:16px}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {background:#edf4e9}
+[data-testid="stButton"] button {min-height:2.85rem; border-radius:11px}
+[data-testid="stSidebar"] hr {margin:.5rem 0}
+@media(max-width:760px) {
+  .hero {padding:1.5rem;min-height:0}
+  .hero img {display:none}
+  .section-title {font-size:1.15rem}
+  .point {gap:10px;padding:.85rem}
+}
