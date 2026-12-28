@@ -2,8 +2,8 @@
 
 ![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
-![Progress](https://img.shields.io/badge/Progress-7%2F14-green)
-![Day](https://img.shields.io/badge/Current%20Day-07-blue)
+![Progress](https://img.shields.io/badge/Progress-8%2F14-green)
+![Day](https://img.shields.io/badge/Current%20Day-08-blue)
 
 ## About the Project
 
@@ -41,11 +41,11 @@ See the [Day 7 walkthrough](daily/day07.md) for the cricket example.
 
 **Overall Status:** In Progress
 
-**Days of project work completed:** 7/14
+**Days of project work completed:** 8/14
 
-**Completion Percentage:** 50%
+**Completion Percentage:** 57.14%
 
-`███████░░░░░░░`
+`████████░░░░░░`
 
 ## Daily Learning Tracker
 
@@ -58,7 +58,7 @@ See the [Day 7 walkthrough](daily/day07.md) for the cricket example.
 | Day 05 | Structured output, flashcards and quizzes | [View Notes](daily/day05.md) | Completed |
 | Day 06 | A chatbot that remembers | [View Notes](daily/day06.md) | Completed |
 | Day 07 | StudyBuddy v0.1 web app with Streamlit | [View Notes](daily/day07.md) | Completed |
-| Day 08 | PDF Processing and Document Loading | — | Pending |
+| Day 08 | Document loaders and summarisation | [View Notes](daily/day08.md) | Completed |
 | Day 09 | Text Embeddings and Chunking | — | Pending |
 | Day 10 | Vector Databases and Similarity Search | — | Pending |
 | Day 11 | Retrieval-Augmented Generation (RAG) | — | Pending |
@@ -158,6 +158,23 @@ environment active, `python day06.py` accepts the same options.
 The app sends the selected messages to the configured model and keeps no chat
 log on disk. Use fictional details. See [the memory test results](daily/day06.md).
 
+## Summarise notes on Day 8
+
+Run `.\Run-Day08.cmd` to print document counts, metadata, summaries and timings
+for the three cricket examples. On other platforms run `python day08.py` in
+the configured environment. The [comparison](daily/day08.md) explains why
+the order of the requests can affect the result.
+
+Run `.\Run-Day08.cmd --app` to open the web app. Pick a **Study document**
+in the sidebar and click **Summarise my notes**. Short documents go into one
+prompt. Multi-page PDFs and longer text use map-reduce.
+
+To try a new document, add a text-based PDF or UTF-8 TXT file under `data/`
+and refresh the app. Use a new filename. Git ignores additional files there.
+The selected text goes to your configured model, so use public examples
+with cloud providers. The app accepts up to 20 pages and 64,000 characters.
+Scanned pages need OCR first.
+
 ## Project Objectives
 
 - Understand the fundamentals of AI agents and LLMs.
@@ -228,6 +245,7 @@ The following publicly available educational resources have been identified for 
 - [x] Generate flashcards and score a three-question quiz
 - [x] Compare full chat history with the last four messages
 - [x] Connect chat, revision and flashcards in a Streamlit app
+- [x] Load PDF, web and text documents and compare summary methods
 - [ ] Implement knowledge retrieval
 - [ ] Develop agent workflows
 - [ ] Implement planned features
@@ -253,11 +271,17 @@ studybuddy-14days/
 ├── Run-Day05.cmd
 ├── Run-Day06.cmd
 ├── Run-Day07.cmd
+├── Run-Day08.cmd
 ├── day02.py
 ├── day03.py
 ├── day04.py
 ├── day05.py
 ├── day06.py
+├── day08.py
+├── data/
+│   ├── cricket.html
+│   ├── cricket.pdf
+│   └── revision.txt
 ├── examples/
 │   └── cricket.json
 ├── studybuddy/
@@ -265,13 +289,15 @@ studybuddy-14days/
 │   ├── chains.py
 │   ├── chat.py
 │   ├── llm.py
+│   ├── loaders.py
 │   ├── schemas.py
 │   └── style.css
 ├── tests/
 │   ├── test_chains.py
 │   ├── test_day05.py
 │   ├── test_day06.py
-│   └── test_day07.py
+│   ├── test_day07.py
+│   └── test_day08.py
 │
 ├── assests/
 │   ├── Day01-Diagram.png
@@ -287,7 +313,8 @@ studybuddy-14days/
     ├── day04.md
     ├── day05.md
     ├── day06.md
-    └── day07.md
+    ├── day07.md
+    └── day08.md
 ```
 
 The repository structure will evolve throughout the challenge as new concepts and features are implemented.

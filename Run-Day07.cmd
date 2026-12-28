@@ -8,7 +8,7 @@ if not exist "%PY%" (
     python -m venv .venv
     if errorlevel 1 goto failed
 )
-"%PY%" -c "import streamlit, langchain_groq, langchain_ollama, dotenv" >nul 2>&1
+"%PY%" -c "import streamlit, langchain_groq, langchain_ollama, dotenv, pypdf, bs4" >nul 2>&1
 if errorlevel 1 (
     echo Installing the StudyBuddy packages. This can take a few minutes.
     "%PY%" -m pip install --disable-pip-version-check -r requirements.txt

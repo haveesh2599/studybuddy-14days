@@ -1,0 +1,11 @@
+Machine learning in cricket | Quick revision
+
+Predict the final score in runs with regression. A constant run rate gives
+a simple baseline. Compare absolute errors on held-out matches.
+
+Predict a win or a loss with binary classification. Use only information
+available at prediction time to prevent data leakage.
+
+Discover batting styles with clustering. Standardise strike rate and
+dot-ball percentage before comparing distances. Check the match phase
+before interpreting groups.

@@ -1,4 +1,4 @@
-"""StudyBuddy v0.1 — a Streamlit interface to the Day 4–6 study tools."""
+"""StudyBuddy — a Streamlit interface to the study tools and document summaries."""
 from base64 import b64encode
 from html import escape
 from pathlib import Path
@@ -29,6 +29,43 @@ def generate(mode, topic, level):
     return make_flashcards(topic).cards
 
 
+def notes_panel(filename, run):
+    from studybuddy.chains import MAX_CHARS, summarise
+    from studybuddy.loaders import load_notes, load_web
+
+    if not filename:
+        st.info("Add a PDF or UTF-8 text file to data/ and refresh.")
+        return
+    path = ROOT / "data" / filename
+    try:
+        key = ("Notes", filename, path.stat().st_mtime_ns)
+        if run and key not in state.results:
+            docs = load_web(path) if path.suffix.lower() == ".html" else load_notes(path)
+            size = sum(len(d.page_content) for d in docs)
+            if len(docs) > 20 or size > 64000:
+                st.warning("Select a shorter extract of up to 20 pages and 64,000 characters.")
+                return
+            if any(not d.page_content.strip() for d in docs):
+                st.warning("A page has no readable text. Remove blank pages or apply OCR to scans.")
+                return
+            method = "map-reduce" if len(docs) > 1 or size > MAX_CHARS else "stuff"
+            with st.spinner(f"Summarising {len(docs)} document(s) with {method}…"):
+                state.results[key] = (method, len(docs), summarise(docs, method))
+    except Exception:
+        st.error("Couldn’t summarise this file. Check the model connection and use a "
+                 "readable, unencrypted PDF or a UTF-8 text file.")
+        return
+    if key not in state.results:
+        st.info("Click Summarise my notes to process the selected file.")
+        return
+    method, count, result = state.results[key]
+    st.html(f'<div class="section-title">{escape(filename)} <small>{method}</small></div>')
+    st.caption(f"{count} source document(s) · Check the details against the original.")
+    for n, line in enumerate(filter(str.strip, result.splitlines()), 1):
+        point = escape(line.strip().removeprefix("- ").replace("**", ""))
+        st.html(f'<div class="point"><b>{n:02}</b><span>{point}</span></div>')
+
+
 def show_error():
     st.error("StudyBuddy couldn’t get a reply. Try again or check your Groq key "
              "or Ollama connection. Your previous work is still available.")
@@ -46,6 +83,16 @@ with st.sidebar:
                       disabled=not topic)
     if not topic:
         st.caption("Enter a topic to use the study tools.")
+    choices = sorted(p.name for p in (ROOT / "data").glob("*")
+                     if not p.is_symlink() and p.is_file()
+                     and (p.suffix.lower() in {".pdf", ".txt"} or p.name == "cricket.html"))
+    choices.sort(key=lambda name: name != "cricket.pdf")
+    filename = st.selectbox("Study document", choices, help="Add PDF or TXT files to data/ and refresh.")
+    st.caption("Summarising sends the selected text to your configured model. Use public notes.")
+    notes = st.button("Summarise my notes", icon=":material/description:",
+                      width="stretch", disabled=not filename)
+    if notes:
+        state.mode = "Notes"
     st.divider()
     st.html('<p class="eyebrow">Conversation</p>')
     if st.button("Chat", icon=":material/chat_bubble_outline:", width="stretch"):
@@ -64,13 +111,16 @@ title, subtitle = {
     "Chat": ("What are we learning?", "Ask a question, then follow up in your own words."),
     "Explain": ("Quick revision", "Three key points to help you understand the topic."),
     "Flashcards": ("Test your recall", "Try each question before revealing the answer."),
+    "Notes": ("Your notes in brief", "Review the main ideas, then check the original examples."),
 }[mode]
 st.html(f"""<div class="hero">
     <div><div class="eyebrow">StudyBuddy &nbsp; / &nbsp; {mode}</div>
     <h1>{title}</h1><div class="subtitle">{subtitle}</div></div>
     <img alt="" src="data:image/svg+xml;base64,{art}"></div>""")
 
-if mode == "Chat":
+if mode == "Notes":
+    notes_panel(filename, notes)
+elif mode == "Chat":
     if not state.messages:
         st.subheader("Start a conversation")
         st.caption("Choose an example or write your own question below.")

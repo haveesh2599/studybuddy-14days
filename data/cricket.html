@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three ways to read a cricket match</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e7efe9;color:#163e36;font:18px/1.53 "Segoe UI",sans-serif}
+article{margin:24px auto;max-width:760px;background:#fffcf4;padding:7%;padding:min(7%,58px)}
+header,footer{display:flex;justify-content:space-between;letter-spacing:2px;font:bold 13px Arial;color:#216955}
+header{border-bottom:2px solid;padding-bottom:18px}
+h1{font: bold clamp(36px,6vw,50px)/1.06 Georgia;margin:24px 0}
+h2{font-size:20px;margin:26px 0 6px}
+p{margin:6px 0 18px}
+aside{border-radius:15px;background:#114f43;color:white;padding:24px;margin:28px 0}
+strong{display:block;color:#ffdb88;font:bold 31px Georgia;margin-bottom:10px}
+small{font:bold 14px Arial;letter-spacing:1.8px;color:#99611e;display:block;margin-top:34px}
+footer{border-top:1px solid #87ad97;padding-top:18px;margin-top:32px}
+@page{size:A4;margin:0}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+article{position:relative;margin:0;padding:16mm 17mm;max-width:none;height:296mm;break-after:page}
+article:last-child{break-after:auto}footer{position:absolute;bottom:15mm;left:17mm;right:17mm}}
+</style>
+<main>
+<article>
+<header>STUDYBUDDY <span>CRICKET ANALYTICS</span></header>
+<small>01 &nbsp; / &nbsp; REGRESSION</small>
+<h1>How many runs will the team score?</h1>
+<p>Imagine a 20-over match. After 10 overs, the batting side has scored 80 runs and lost two wickets. You want to estimate its final score. Predicting a number like this is a regression task.</p>
+<aside><strong>80 runs in 10 overs</strong>At eight runs per over, another ten overs at the same pace would add 80 runs. That gives a simple baseline of 160.</aside>
+<h2>Give the model a fair test</h2>
+<p>A model can learn from past innings using the score at the halfway mark, wickets in hand and balls remaining. Compare its predictions with the constant-rate baseline on matches it never saw during training.</p>
+<h2>Measure the size of each miss</h2>
+<p>If the actual total is 174, the baseline misses by 14 runs. Average the absolute errors across test matches to get the mean absolute error (MAE). Smaller values mean closer predictions.</p>
+<footer>ILLUSTRATIVE MATCH DATA <span>01 / 03</span></footer>
+</article>
+<article>
+<header>STUDYBUDDY <span>CRICKET ANALYTICS</span></header>
+<small>02 &nbsp; / &nbsp; CLASSIFICATION</small>
+<h1>Who will win the chase?</h1>
+<p>Suppose the first team finishes on 174. The chasing side needs 175 to win. For matches with a decisive result, the outcome has two labels, win and loss. Predicting one of them is binary classification.</p>
+<aside><strong>55 runs from 30 balls</strong>With 120 runs on the board and five overs left, the chasing team needs 11 runs per over to win.</aside>
+<h2>Use only what you know now</h2>
+<p>At the end of over 15, a model can use the required run rate and wickets in hand. Including the final score of the chase would leak future information. This error is called data leakage.</p>
+<h2>Read the prediction carefully</h2>
+<p>A model might estimate a 60% chance of winning. For a well-calibrated model, about 60 out of 100 comparable predictions at that probability should be wins. Any single team can still lose.</p>
+<footer>ILLUSTRATIVE MATCH DATA <span>02 / 03</span></footer>
+</article>
+<article>
+<header>STUDYBUDDY <span>CRICKET ANALYTICS</span></header>
+<small>03 &nbsp; / &nbsp; CLUSTERING</small>
+<h1>Which batters play alike?</h1>
+<p>Now look across a season. The goal is to discover similar batting styles without predefined role labels. Clustering groups players using similarities in their statistics.</p>
+<aside><strong>48 runs from 32 balls</strong>Batting strike rate is runs divided by balls faced, multiplied by 100. This batter scored at a strike rate of 150.</aside>
+<h2>Compare players on common ground</h2>
+<p>Combine strike rate with the percentage of balls that produced no runs. Standardise these features before using a distance-based method such as k-means so a larger numerical scale does not dominate the groups.</p>
+<h2>Check the cricket context</h2>
+<p>A finisher may face more late overs than an opener. Compare players in similar match phases before naming a cluster. A group describes a pattern and does not rank a player's ability.</p>
+<footer>ILLUSTRATIVE MATCH DATA <span>03 / 03</span></footer>
+</article>
+</main>
+</html>

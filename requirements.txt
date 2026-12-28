@@ -4,3 +4,5 @@ langchain-ollama>=1,<2
 python-dotenv>=1,<2
 pydantic>=2.7,<3
 streamlit>=1.50,<2
+pypdf>=5,<8
+beautifulsoup4>=4.12,<5
