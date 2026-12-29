@@ -2,8 +2,8 @@
 
 ![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
-![Progress](https://img.shields.io/badge/Progress-8%2F14-green)
-![Day](https://img.shields.io/badge/Current%20Day-08-blue)
+![Progress](https://img.shields.io/badge/Progress-9%2F14-green)
+![Day](https://img.shields.io/badge/Current%20Day-09-blue)
 
 ## About the Project
 
@@ -41,11 +41,11 @@ See the [Day 7 walkthrough](daily/day07.md) for the cricket example.
 
 **Overall Status:** In Progress
 
-**Days of project work completed:** 8/14
+**Days of project work completed:** 9/14
 
-**Completion Percentage:** 57.14%
+**Completion Percentage:** 64.29%
 
-`████████░░░░░░`
+`█████████░░░░░`
 
 ## Daily Learning Tracker
 
@@ -59,7 +59,7 @@ See the [Day 7 walkthrough](daily/day07.md) for the cricket example.
 | Day 06 | A chatbot that remembers | [View Notes](daily/day06.md) | Completed |
 | Day 07 | StudyBuddy v0.1 web app with Streamlit | [View Notes](daily/day07.md) | Completed |
 | Day 08 | Document loaders and summarisation | [View Notes](daily/day08.md) | Completed |
-| Day 09 | Text Embeddings and Chunking | — | Pending |
+| Day 09 | Text Embeddings and Chunking | [View Notes](daily/day09.md) | Completed |
 | Day 10 | Vector Databases and Similarity Search | — | Pending |
 | Day 11 | Retrieval-Augmented Generation (RAG) | — | Pending |
 | Day 12 | AI Workflow Automation with n8n | — | Pending |
@@ -175,6 +175,19 @@ The selected text goes to your configured model, so use public examples
 with cloud providers. The app accepts up to 20 pages and 64,000 characters.
 Scanned pages need OCR first.
 
+## Day 9 experiment
+
+Run `.\Run-Day09.cmd` on Windows or `python day09.py` in the configured environment.
+MiniLM runs locally on CPU after a one-time model download of about 90 MB.
+This experiment needs no API key.
+
+The 1,000-character setting preserved all four sections of the cricket notes.
+In a separate test of six sentences, the bowler scored slightly higher with the
+singer than with the team chasing 55 runs. See the [similarity table](assests/Day09-Similarity.png)
+and [experiment notes](daily/day09.md).
+
+---
+
 ## Project Objectives
 
 - Understand the fundamentals of AI agents and LLMs.
@@ -246,6 +259,7 @@ The following publicly available educational resources have been identified for 
 - [x] Compare full chat history with the last four messages
 - [x] Connect chat, revision and flashcards in a Streamlit app
 - [x] Load PDF, web and text documents and compare summary methods
+- [x] Compare chunk sizes and measure sentence similarity with local embeddings
 - [ ] Implement knowledge retrieval
 - [ ] Develop agent workflows
 - [ ] Implement planned features
@@ -272,12 +286,14 @@ studybuddy-14days/
 ├── Run-Day06.cmd
 ├── Run-Day07.cmd
 ├── Run-Day08.cmd
+├── Run-Day09.cmd
 ├── day02.py
 ├── day03.py
 ├── day04.py
 ├── day05.py
 ├── day06.py
 ├── day08.py
+├── day09.py
 ├── data/
 │   ├── cricket.html
 │   ├── cricket.pdf
@@ -288,6 +304,7 @@ studybuddy-14days/
 │   ├── __init__.py
 │   ├── chains.py
 │   ├── chat.py
+│   ├── kb.py
 │   ├── llm.py
 │   ├── loaders.py
 │   ├── schemas.py
@@ -297,13 +314,15 @@ studybuddy-14days/
 │   ├── test_day05.py
 │   ├── test_day06.py
 │   ├── test_day07.py
-│   └── test_day08.py
+│   ├── test_day08.py
+│   └── test_day09.py
 │
 ├── assests/
 │   ├── Day01-Diagram.png
 │   ├── Day03-Comparison.png
 │   ├── Day04-Workflow.png
 │   ├── Day07-StudyBuddy.png
+│   ├── Day09-Similarity.png
 │   └── books.svg
 │
 └── daily/
@@ -314,7 +333,8 @@ studybuddy-14days/
     ├── day05.md
     ├── day06.md
     ├── day07.md
-    └── day08.md
+    ├── day08.md
+    └── day09.md
 ```
 
 The repository structure will evolve throughout the challenge as new concepts and features are implemented.
