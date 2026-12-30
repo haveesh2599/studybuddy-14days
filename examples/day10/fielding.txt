@@ -1,0 +1,5 @@
+Fielding practice | Catch conversion
+A fielder takes eight catches and drops two chances. The catch conversion
+rate is successful catches divided by total opportunities, or 8 out of 10
+(80 percent). A fair comparison should account for the difficulty of each
+chance, such as a diving effort compared with a routine catch.

@@ -95,3 +95,40 @@ class MiniLM(Embeddings):
 @lru_cache(maxsize=1)
 def get_embeddings():
     return MiniLM()
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def build_index(persist_directory=ROOT / "chroma_db", *, docs=None, embeddings=None):
+    """Populate an empty collection once. Reuse the saved snapshot on later runs."""
+    from chromadb.config import Settings
+    from langchain_chroma import Chroma
+    from .loaders import load_all
+
+    store = Chroma(
+        collection_name="studybuddy",
+        embedding_function=embeddings if embeddings is not None else get_embeddings(),
+        persist_directory=str(persist_directory),
+        client_settings=Settings(anonymized_telemetry=False, is_persistent=True),
+    )
+    if not store.get(limit=1, include=[])["ids"]:
+        if docs is None:
+            docs = load_all(ROOT / "data") + load_all(ROOT / "examples" / "day10")
+        chunks = split_docs(docs)
+        if not chunks:
+            raise ValueError("No text to index. Add a PDF or text file first.")
+        store.add_documents(chunks, ids=[f"chunk-{i}" for i in range(len(chunks))])
+    return store
+
+
+def get_retriever(k=4, search_type="similarity", *, store=None):
+    """Retrieve passages by relevance or maximal marginal relevance (MMR)."""
+    if k < 1 or search_type not in ("similarity", "mmr"):
+        raise ValueError("Use a positive k and choose similarity or mmr.")
+    if store is None:
+        store = build_index()
+    options = {"k": k}
+    if search_type == "mmr":
+        options.update(fetch_k=max(20, k), lambda_mult=0.5)
+    return store.as_retriever(search_type=search_type, search_kwargs=options)

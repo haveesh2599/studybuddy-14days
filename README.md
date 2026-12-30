@@ -2,8 +2,8 @@
 
 ![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
-![Progress](https://img.shields.io/badge/Progress-9%2F14-green)
-![Day](https://img.shields.io/badge/Current%20Day-09-blue)
+![Progress](https://img.shields.io/badge/Progress-10%2F14-green)
+![Day](https://img.shields.io/badge/Current%20Day-10-blue)
 
 ## About the Project
 
@@ -41,11 +41,11 @@ See the [Day 7 walkthrough](daily/day07.md) for the cricket example.
 
 **Overall Status:** In Progress
 
-**Days of project work completed:** 9/14
+**Days of project work completed:** 10/14
 
-**Completion Percentage:** 64.29%
+**Completion Percentage:** 71.43%
 
-`█████████░░░░░`
+`██████████░░░░`
 
 ## Daily Learning Tracker
 
@@ -60,7 +60,7 @@ See the [Day 7 walkthrough](daily/day07.md) for the cricket example.
 | Day 07 | StudyBuddy v0.1 web app with Streamlit | [View Notes](daily/day07.md) | Completed |
 | Day 08 | Document loaders and summarisation | [View Notes](daily/day08.md) | Completed |
 | Day 09 | Text Embeddings and Chunking | [View Notes](daily/day09.md) | Completed |
-| Day 10 | Vector Databases and Similarity Search | — | Pending |
+| Day 10 | Vector Databases and Similarity Search | [View Notes](daily/day10.md) | Completed |
 | Day 11 | Retrieval-Augmented Generation (RAG) | — | Pending |
 | Day 12 | AI Workflow Automation with n8n | — | Pending |
 | Day 13 | Building Autonomous AI Agents | — | Pending |
@@ -188,6 +188,18 @@ and [experiment notes](daily/day09.md).
 
 ---
 
+## Day 10 search
+
+Run `.\Run-Day10.cmd` on Windows or `python day10.py` in the configured environment.
+StudyBuddy searches six cricket passages on your computer. It shows the source
+and PDF page for each match. An asterisk marks the expected passage.
+
+The first run builds a local Chroma index in `chroma_db/`. Subsequent runs
+reuse it. The [five-question comparison](daily/day10.md) covers similarity
+search and maximal marginal relevance (MMR) with two and six results.
+
+---
+
 ## Project Objectives
 
 - Understand the fundamentals of AI agents and LLMs.
@@ -260,6 +272,7 @@ The following publicly available educational resources have been identified for 
 - [x] Connect chat, revision and flashcards in a Streamlit app
 - [x] Load PDF, web and text documents and compare summary methods
 - [x] Compare chunk sizes and measure sentence similarity with local embeddings
+- [x] Save the vector index and compare similarity search with MMR
 - [ ] Implement knowledge retrieval
 - [ ] Develop agent workflows
 - [ ] Implement planned features
@@ -287,6 +300,7 @@ studybuddy-14days/
 ├── Run-Day07.cmd
 ├── Run-Day08.cmd
 ├── Run-Day09.cmd
+├── Run-Day10.cmd
 ├── day02.py
 ├── day03.py
 ├── day04.py
@@ -294,12 +308,16 @@ studybuddy-14days/
 ├── day06.py
 ├── day08.py
 ├── day09.py
+├── day10.py
 ├── data/
 │   ├── cricket.html
 │   ├── cricket.pdf
 │   └── revision.txt
 ├── examples/
-│   └── cricket.json
+│   ├── cricket.json
+│   └── day10/
+│       ├── economy.txt
+│       └── fielding.txt
 ├── studybuddy/
 │   ├── __init__.py
 │   ├── chains.py
@@ -315,7 +333,8 @@ studybuddy-14days/
 │   ├── test_day06.py
 │   ├── test_day07.py
 │   ├── test_day08.py
-│   └── test_day09.py
+│   ├── test_day09.py
+│   └── test_day10.py
 │
 ├── assests/
 │   ├── Day01-Diagram.png
@@ -334,7 +353,8 @@ studybuddy-14days/
     ├── day06.md
     ├── day07.md
     ├── day08.md
-    └── day09.md
+    ├── day09.md
+    └── day10.md
 ```
 
 The repository structure will evolve throughout the challenge as new concepts and features are implemented.

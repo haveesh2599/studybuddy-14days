@@ -1,0 +1,4 @@
+Bowling economy measures how many runs a bowler concedes per over.
+Divide runs charged to the bowler by overs bowled. A spell of four overs
+for 24 runs has an economy rate of six. A lower rate means fewer runs
+conceded per over. Compare spells in the same phase of a match.
