@@ -18,6 +18,7 @@ state.setdefault("results", {})
 def clear_chat():
     state.history = []
     state.messages = []
+    state.pop("notes_chat", None)
     state.mode = "Chat"
 
 
@@ -66,6 +67,35 @@ def notes_panel(filename, run):
         st.html(f'<div class="point"><b>{n:02}</b><span>{point}</span></div>')
 
 
+def ask_panel():
+    st.caption("Searches the saved Day 10 index across all notes. Your question and "
+               "matching passages go to your configured model. Each question stands alone.")
+    history = state.setdefault("notes_chat", [])
+    prompt = st.chat_input("Ask about your indexed notes", max_chars=1000,
+                           key="notes_question")
+    if prompt and prompt.strip():
+        try:
+            with st.spinner("Finding the passage and checking the answer..."):
+                from studybuddy.rag import rag_chain
+                reply = rag_chain.invoke(prompt.strip())
+        except Exception:
+            st.error("Couldn't check the notes. Check your index and model connection, then retry.")
+        else:
+            history.append((prompt.strip(), reply))
+            st.rerun()
+    if not history:
+        st.info("Try asking how many runs per over are needed to chase 55 runs from 30 balls.")
+    for question, reply in history:
+        with st.chat_message("user"):
+            st.text(question)
+        with st.chat_message("assistant"):
+            st.text(reply.answer)
+            if reply.source:
+                with st.expander("Sources", expanded=True):
+                    st.text(reply.source)
+                    st.text(reply.passage)
+
+
 def show_error():
     st.error("StudyBuddy couldn’t get a reply. Try again or check your Groq key "
              "or Ollama connection. Your previous work is still available.")
@@ -73,7 +103,7 @@ def show_error():
 
 st.html(ROOT / "studybuddy" / "style.css")
 with st.sidebar:
-    st.html('<div class="brand"><span>✦</span> StudyBuddy <small>v0.1</small></div>')
+    st.html('<div class="brand"><span>✦</span> StudyBuddy <small>v0.2</small></div>')
     st.html('<p class="eyebrow">Study tools</p>')
     topic = st.text_input("Topic", "Machine learning in cricket", max_chars=120).strip()
     level = st.selectbox("Explanation level", ["School", "College", "Professional"], index=1)
@@ -93,12 +123,14 @@ with st.sidebar:
                       width="stretch", disabled=not filename)
     if notes:
         state.mode = "Notes"
+    if st.button("Ask my notes", icon=":material/search:", width="stretch"):
+        state.mode = "Ask my notes"
     st.divider()
     st.html('<p class="eyebrow">Conversation</p>')
     if st.button("Chat", icon=":material/chat_bubble_outline:", width="stretch"):
         state.mode = "Chat"
     st.button("Clear chat", icon=":material/restart_alt:", on_click=clear_chat,
-              width="stretch", disabled=not state.messages)
+              width="stretch", disabled=not (state.messages or state.get("notes_chat")))
     st.caption("Chat uses your last four messages, including replies. Clearing it keeps your study notes.")
 
 action = "Explain" if explain else "Flashcards" if cards else None
@@ -108,6 +140,7 @@ if action and topic:
 mode = state.mode
 art = b64encode((ROOT / "assests" / "books.svg").read_bytes()).decode()
 title, subtitle = {
+    "Ask my notes": ("Ask my notes", "Find an answer and check it against the original passage."),
     "Chat": ("What are we learning?", "Ask a question, then follow up in your own words."),
     "Explain": ("Quick revision", "Three key points to help you understand the topic."),
     "Flashcards": ("Test your recall", "Try each question before revealing the answer."),
@@ -118,7 +151,9 @@ st.html(f"""<div class="hero">
     <h1>{title}</h1><div class="subtitle">{subtitle}</div></div>
     <img alt="" src="data:image/svg+xml;base64,{art}"></div>""")
 
-if mode == "Notes":
+if mode == "Ask my notes":
+    ask_panel()
+elif mode == "Notes":
     notes_panel(filename, notes)
 elif mode == "Chat":
     if not state.messages:

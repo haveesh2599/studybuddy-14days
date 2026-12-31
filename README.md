@@ -2,8 +2,8 @@
 
 ![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
-![Progress](https://img.shields.io/badge/Progress-10%2F14-green)
-![Day](https://img.shields.io/badge/Current%20Day-10-blue)
+![Progress](https://img.shields.io/badge/Progress-11%2F14-green)
+![Day](https://img.shields.io/badge/Current%20Day-11-blue)
 
 ## About the Project
 
@@ -11,7 +11,12 @@ StudyBuddy AI is an intelligent learning assistant being developed as part of th
 
 The project aims to simplify academic concepts, retrieve relevant information from educational resources and provide context-aware responses to students using AI agents.
 
-## StudyBuddy v0.1
+## StudyBuddy v0.2
+
+Use **Ask my notes** to find an answer in the saved index. Expand **Sources**
+to check the original passage, filename and PDF page. Each question is independent.
+The app sends the question and retrieved passages to your configured model.
+Only index notes you are comfortable sharing with that provider.
 
 Ask a follow-up question in **Chat**, turn a topic into three revision points
 with **Explain**, or practise recall with five expandable **Flashcards**.
@@ -23,7 +28,7 @@ with **Explain**, or practise recall with five expandable **Flashcards**.
 1. Install Python 3.10 or newer. Copy `.env.example` to `.env` if you haven't
    configured a provider yet. Use a Groq API key or choose `LLM_PROVIDER=ollama`
    with a running local instance of `llama3.2`.
-2. On Windows, run `.\Run-Day07.cmd` from the project folder. Keep the terminal
+2. On Windows, run `.\Run-Day11.cmd` from the project folder. Keep the terminal
    open and use the local URL it prints. Press Ctrl+C to stop the server.
 3. On other systems, activate your virtual environment and run the following
    commands from the project folder.
@@ -41,11 +46,11 @@ See the [Day 7 walkthrough](daily/day07.md) for the cricket example.
 
 **Overall Status:** In Progress
 
-**Days of project work completed:** 10/14
+**Days of project work completed:** 11/14
 
-**Completion Percentage:** 71.43%
+**Completion Percentage:** 78.57%
 
-`██████████░░░░`
+`███████████░░░`
 
 ## Daily Learning Tracker
 
@@ -61,7 +66,7 @@ See the [Day 7 walkthrough](daily/day07.md) for the cricket example.
 | Day 08 | Document loaders and summarisation | [View Notes](daily/day08.md) | Completed |
 | Day 09 | Text Embeddings and Chunking | [View Notes](daily/day09.md) | Completed |
 | Day 10 | Vector Databases and Similarity Search | [View Notes](daily/day10.md) | Completed |
-| Day 11 | Retrieval-Augmented Generation (RAG) | — | Pending |
+| Day 11 | Retrieval-Augmented Generation (RAG) | [View Notes](daily/day11.md) | Completed |
 | Day 12 | AI Workflow Automation with n8n | — | Pending |
 | Day 13 | Building Autonomous AI Agents | — | Pending |
 | Day 14 | NVIDIA NIM and Final AI Agent Implementation | — | Pending |
@@ -200,6 +205,16 @@ search and maximal marginal relevance (MMR) with two and six results.
 
 ---
 
+## Day 11 notes chatbot
+
+Run `.\Run-Day11.cmd --demo` or `python day11.py` for the seven-question check.
+The [results](daily/day11.md) include five answers from the cricket PDF and
+two questions outside the notes. For the web app, run `.\Run-Day11.cmd`
+and select **Ask my notes**. The sidebar document selector is for summaries.
+Notes chat searches the full Day 10 index.
+
+---
+
 ## Project Objectives
 
 - Understand the fundamentals of AI agents and LLMs.
@@ -273,6 +288,7 @@ The following publicly available educational resources have been identified for 
 - [x] Load PDF, web and text documents and compare summary methods
 - [x] Compare chunk sizes and measure sentence similarity with local embeddings
 - [x] Save the vector index and compare similarity search with MMR
+- [x] Answer questions from notes and show the supporting passages
 - [ ] Implement knowledge retrieval
 - [ ] Develop agent workflows
 - [ ] Implement planned features
@@ -301,6 +317,7 @@ studybuddy-14days/
 ├── Run-Day08.cmd
 ├── Run-Day09.cmd
 ├── Run-Day10.cmd
+├── Run-Day11.cmd
 ├── day02.py
 ├── day03.py
 ├── day04.py
@@ -309,6 +326,7 @@ studybuddy-14days/
 ├── day08.py
 ├── day09.py
 ├── day10.py
+├── day11.py
 ├── data/
 │   ├── cricket.html
 │   ├── cricket.pdf
@@ -325,6 +343,7 @@ studybuddy-14days/
 │   ├── kb.py
 │   ├── llm.py
 │   ├── loaders.py
+│   ├── rag.py
 │   ├── schemas.py
 │   └── style.css
 ├── tests/
@@ -334,7 +353,8 @@ studybuddy-14days/
 │   ├── test_day07.py
 │   ├── test_day08.py
 │   ├── test_day09.py
-│   └── test_day10.py
+│   ├── test_day10.py
+│   └── test_day11.py
 │
 ├── assests/
 │   ├── Day01-Diagram.png
@@ -354,7 +374,8 @@ studybuddy-14days/
     ├── day07.md
     ├── day08.md
     ├── day09.md
-    └── day10.md
+    ├── day10.md
+    └── day11.md
 ```
 
 The repository structure will evolve throughout the challenge as new concepts and features are implemented.
