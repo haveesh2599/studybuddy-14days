@@ -2,8 +2,8 @@
 
 ![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
-![Progress](https://img.shields.io/badge/Progress-11%2F14-green)
-![Day](https://img.shields.io/badge/Current%20Day-11-blue)
+![Progress](https://img.shields.io/badge/Progress-12%2F14-green)
+![Day](https://img.shields.io/badge/Current%20Day-12-blue)
 
 ## About the Project
 
@@ -46,11 +46,11 @@ See the [Day 7 walkthrough](daily/day07.md) for the cricket example.
 
 **Overall Status:** In Progress
 
-**Days of project work completed:** 11/14
+**Days of project work completed:** 12/14
 
-**Completion Percentage:** 78.57%
+**Completion Percentage:** 85.71%
 
-`███████████░░░`
+`████████████░░`
 
 ## Daily Learning Tracker
 
@@ -67,7 +67,7 @@ See the [Day 7 walkthrough](daily/day07.md) for the cricket example.
 | Day 09 | Text Embeddings and Chunking | [View Notes](daily/day09.md) | Completed |
 | Day 10 | Vector Databases and Similarity Search | [View Notes](daily/day10.md) | Completed |
 | Day 11 | Retrieval-Augmented Generation (RAG) | [View Notes](daily/day11.md) | Completed |
-| Day 12 | AI Workflow Automation with n8n | — | Pending |
+| Day 12 | AI Workflow Automation with n8n | [View Notes](daily/day12.md) | Completed |
 | Day 13 | Building Autonomous AI Agents | — | Pending |
 | Day 14 | NVIDIA NIM and Final AI Agent Implementation | — | Pending |
 
@@ -215,6 +215,15 @@ Notes chat searches the full Day 10 index.
 
 ---
 
+## Day 12 cricket revision in n8n
+
+Import the [workflow](n8n/day12-intro-workflow.json) into n8n and select your
+Groq credential in the model node. Click **Execute** to turn
+Wikipedia's strike rate summary into three revision bullets.
+The [walkthrough](daily/day12.md) explains the expressions and shows the completed run.
+
+---
+
 ## Project Objectives
 
 - Understand the fundamentals of AI agents and LLMs.
@@ -289,6 +298,7 @@ The following publicly available educational resources have been identified for 
 - [x] Compare chunk sizes and measure sentence similarity with local embeddings
 - [x] Save the vector index and compare similarity search with MMR
 - [x] Answer questions from notes and show the supporting passages
+- [x] Build a four-step revision workflow in n8n
 - [ ] Implement knowledge retrieval
 - [ ] Develop agent workflows
 - [ ] Implement planned features
@@ -336,6 +346,8 @@ studybuddy-14days/
 │   └── day10/
 │       ├── economy.txt
 │       └── fielding.txt
+├── n8n/
+│   └── day12-intro-workflow.json
 ├── studybuddy/
 │   ├── __init__.py
 │   ├── chains.py
@@ -362,6 +374,7 @@ studybuddy-14days/
 │   ├── Day04-Workflow.png
 │   ├── Day07-StudyBuddy.png
 │   ├── Day09-Similarity.png
+│   ├── Day12-Workflow.png
 │   └── books.svg
 │
 └── daily/
@@ -375,7 +388,8 @@ studybuddy-14days/
     ├── day08.md
     ├── day09.md
     ├── day10.md
-    └── day11.md
+    ├── day11.md
+    └── day12.md
 ```
 
 The repository structure will evolve throughout the challenge as new concepts and features are implemented.
